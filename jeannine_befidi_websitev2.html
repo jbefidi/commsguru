@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeannine Befidi | Strategic Communications Consultant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0d2b4e;
+      --blue:   #1a5276;
+      --mid:    #2e86c1;
+      --light:  #aed6f1;
+      --pale:   #eaf4fb;
+      --white:  #ffffff;
+      --gray:   #f4f7fa;
+      --text:   #1c2b3a;
+      --muted:  #5a7184;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(13,43,78,0.97);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw; height: 68px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 700;
+      color: var(--white); text-decoration: none; letter-spacing: .5px;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      color: var(--light); text-decoration: none;
+      font-size: .9rem; font-weight: 500; letter-spacing: .4px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── PAGE SECTIONS ── */
+    section { padding: 100px 6vw; }
+    .section-inner { max-width: 1080px; margin: 0 auto; }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 55%, var(--mid) 100%);
+      display: flex; align-items: center;
+      padding-top: 68px;
+    }
+    .hero-content { max-width: 760px; }
+    .hero-eyebrow {
+      font-size: .85rem; font-weight: 600; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--light);
+      margin-bottom: 1.4rem;
+    }
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 700; color: var(--white);
+      line-height: 1.15; margin-bottom: 1.5rem;
+    }
+    .hero-headline span { color: var(--light); }
+    .hero-sub {
+      font-size: 1.15rem; color: rgba(255,255,255,.82);
+      margin-bottom: 1.2rem; max-width: 600px;
+    }
+    .hero-tagline {
+      font-size: 1rem; color: var(--light);
+      margin-bottom: 2.6rem; font-style: italic;
+    }
+    .btn {
+      display: inline-block;
+      padding: .85rem 2.2rem; border-radius: 4px;
+      font-weight: 600; font-size: .95rem; letter-spacing: .3px;
+      text-decoration: none; transition: all .25s;
+    }
+    .btn-primary {
+      background: var(--white); color: var(--navy);
+    }
+    .btn-primary:hover { background: var(--light); }
+    .btn-outline {
+      border: 2px solid var(--white); color: var(--white);
+      margin-left: 1rem;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.12); }
+
+    /* ── THE MOMENT / CHALLENGE / OPPORTUNITY ── */
+    #moment { background: var(--gray); }
+    .moment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem; margin-top: 3rem;
+    }
+    .moment-card {
+      background: var(--white); border-radius: 8px;
+      padding: 2.2rem; border-top: 4px solid var(--mid);
+      box-shadow: 0 2px 16px rgba(13,43,78,.07);
+    }
+    .moment-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--navy);
+      margin-bottom: .8rem;
+    }
+    .moment-card ul { padding-left: 1.2rem; color: var(--muted); }
+    .moment-card ul li { margin-bottom: .45rem; }
+    .moment-card p { color: var(--muted); }
+    .opportunity-highlight {
+      font-size: 1.05rem; color: var(--blue);
+      font-weight: 600; margin-top: .8rem;
+    }
+
+    .section-label {
+      font-size: .8rem; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--mid);
+      margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      color: var(--navy); margin-bottom: 1.2rem; line-height: 1.2;
+    }
+    .section-body {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 680px; margin-bottom: 2rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: start; margin-top: 3rem;
+    }
+    .differentiator-list { list-style: none; margin-top: 1.6rem; }
+    .differentiator-list li {
+      display: flex; align-items: flex-start; gap: .85rem;
+      padding: .9rem 0; border-bottom: 1px solid #e8eef4;
+      color: var(--text); font-size: .98rem;
+    }
+    .differentiator-list li:last-child { border-bottom: none; }
+    .check {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--mid); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 2px;
+    }
+    .check::after {
+      content: '✓'; color: white; font-size: .75rem; font-weight: 700;
+    }
+    .who-box {
+      background: var(--pale); border-radius: 8px;
+      padding: 2rem; border-left: 4px solid var(--mid);
+      margin-top: 2rem;
+    }
+    .who-box h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--navy); margin-bottom: .7rem;
+    }
+    .who-box p { color: var(--muted); }
+
+    /* ── SERVICES ── */
+    #services { background: var(--pale); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem; margin-top: 3rem;
+    }
+    .service-card {
+      background: var(--white); border-radius: 8px;
+      padding: 2.2rem;
+      box-shadow: 0 2px 14px rgba(13,43,78,.07);
+      transition: transform .2s, box-shadow .2s;
+      border-bottom: 3px solid transparent;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 28px rgba(13,43,78,.13);
+      border-bottom-color: var(--mid);
+    }
+    .service-icon {
+      width: 48px; height: 48px; border-radius: 8px;
+      background: var(--pale); display: flex; align-items: center;
+      justify-content: center; margin-bottom: 1.2rem; font-size: 1.4rem;
+    }
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--navy);
+      margin-bottom: .7rem;
+    }
+    .service-card p { color: var(--muted); font-size: .95rem; }
+    .service-card ul {
+      padding-left: 1.1rem; color: var(--muted);
+      font-size: .92rem; margin-top: .6rem;
+    }
+    .service-card ul li { margin-bottom: .3rem; }
+    .service-tag {
+      display: inline-block; margin-top: 1rem;
+      background: var(--pale); color: var(--blue);
+      font-size: .75rem; font-weight: 600; letter-spacing: .8px;
+      text-transform: uppercase; padding: .3rem .75rem; border-radius: 30px;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: var(--white);
+    }
+    #contact .section-title { color: var(--white); }
+    #contact .section-body { color: rgba(255,255,255,.78); }
+    .contact-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 10px; padding: 3rem;
+      max-width: 600px; margin-top: 3rem;
+    }
+    .contact-row {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .contact-icon {
+      width: 44px; height: 44px; border-radius: 8px;
+      background: rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-row a {
+      color: var(--light); text-decoration: none;
+      font-size: 1rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .contact-row a:hover { color: var(--white); }
+    .contact-cta {
+      margin-top: 2.2rem;
+      background: var(--white); color: var(--navy);
+      display: inline-block; padding: .9rem 2.4rem;
+      border-radius: 4px; font-weight: 700;
+      font-size: .95rem; text-decoration: none;
+      transition: background .2s;
+    }
+    .contact-cta:hover { background: var(--light); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,.45);
+      text-align: center; padding: 1.6rem;
+      font-size: .82rem; letter-spacing: .3px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 720px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .btn-outline { margin-left: 0; margin-top: .8rem; }
+      nav { padding: 0 4vw; }
+      .nav-links { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#home">Jeannine Befidi</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME / HERO -->
+<section id="home">
+  <div class="section-inner">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Strategic Communications Consultant</p>
+      <h1 class="hero-headline">
+        Clarity.<br><span>Alignment.</span><br>Momentum.
+      </h1>
+      <p class="hero-sub">Strategic communications for organizations navigating change. Turn strategy into shared understanding—so teams move together, with trust and purpose.</p>
+      <a href="#services" class="btn btn-primary">Explore Services</a>
+      <a href="#contact" class="btn btn-outline">Let's Connect</a>
+    </div>
+  </div>
+</section>
+
+<!-- THE MOMENT / CHALLENGE / OPPORTUNITY -->
+<section id="moment">
+  <div class="section-inner">
+    <p class="section-label">The Context</p>
+    <h2 class="section-title">The Stakes Have Never Been Higher</h2>
+    <p class="section-body">
+      The world is more complex, AI is everywhere, employees are fatigued, and expectations just keep rising.
+    </p>
+    <div class="moment-grid">
+      <div class="moment-card">
+        <h3>The Challenge</h3>
+        <ul>
+          <li>Too much information across too many channels</li>
+          <li>Declining trust between leadership and employees</li>
+          <li>Change fatigue is the norm</li>
+          <li>Fragmented communication doesn't connect strategy to the actual work</li>
+        </ul>
+      </div>
+      <div class="moment-card">
+        <h3>The Opportunity</h3>
+        <p>Internal communications is not just messaging—it's the operating system that can drive your transformation, growth and organizational success.</p>
+        <p class="opportunity-highlight">Trust. Alignment. Engagement. Performance.</p>
+      </div>
+      <div class="moment-card">
+        <h3>What I Do</h3>
+        <p>Partner with executive teams to align, mobilize, and lead through change—so people understand the way forward and are motivated to act.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label">About</p>
+    <h2 class="section-title">Where Strategy Meets the Human Side of Change</h2>
+    <div class="about-grid">
+      <div>
+        <p class="section-body">
+          I am a strategic communications consultant specializing in change, transformation, internal communications, and employee engagement.
+        </p>
+        <p style="color: var(--muted); font-size: .98rem;">
+          I work at the intersection of leadership strategy and employee experience—helping organizations turn complex change into clear, compelling narratives that people understand and believe in.
+        </p>
+        <div class="who-box">
+          <h4>Who I Work With</h4>
+          <p>Corporations, non-profits, growth-stage companies, and organizations navigating transformation.</p>
+        </div>
+      </div>
+      <div>
+        <p class="section-label" style="margin-bottom: .8rem;">What Makes Me Different</p>
+        <ul class="differentiator-list">
+          <li><span class="check"></span> Build systems, not just messages</li>
+          <li><span class="check"></span> Bridge leadership intent with employee reality</li>
+          <li><span class="check"></span> Human-centered approach to change</li>
+          <li><span class="check"></span> Focus on clarity, credibility, and impact</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <p class="section-label">Services</p>
+    <h2 class="section-title">How I Can Help</h2>
+    <p class="section-body">
+      From shaping the narrative to building the infrastructure—I deliver communications that move organizations forward.
+    </p>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <h3>Strategic Narrative &amp; Messaging</h3>
+        <p>Craft a clear, unifying story that connects strategy to purpose and inspires action.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Executive &amp; Leadership Communications</h3>
+        <p>Position leaders as credible, visible communicators who build trust across the organization.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Organizational Alignment</h3>
+        <p>Design communication systems that align teams and priorities so everyone is moving in the same direction.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Employee Engagement &amp; Culture</h3>
+        <p>Activate employees as contributors and ambassadors, deepening commitment and connection.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Change &amp; Transformation Communications</h3>
+        <p>Support major initiatives so change feels clear, credible, and human—not top-down and abrupt.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Fractional Chief Communications Officer</h3>
+        <p>Senior-level communications leadership for organizations without a full function.</p>
+        <ul>
+          <li>Executive advisory</li>
+          <li>Communications strategy</li>
+          <li>Function build-out</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label" style="color: var(--light);">Contact</p>
+    <h2 class="section-title">Let's Work Together</h2>
+    <p class="section-body">
+      Ready to bring clarity, alignment, and momentum to your organization? I'd love to connect.
+    </p>
+    <div class="contact-card">
+      <div class="contact-row">
+        <div class="contact-icon">✉️</div>
+        <a href="mailto:jeannine@befidi.com">jeannine@befidi.com</a>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">in</div>
+        <a href="https://www.linkedin.com/in/jeanninebefidi/" target="_blank">Connect on LinkedIn</a>
+      </div>
+      <a href="mailto:jeannine@befidi.com" class="contact-cta">Start a Conversation</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Jeannine Befidi. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
